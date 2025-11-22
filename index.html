@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tejas J Aradhya - Full Stack Developer & AI Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #059669;
+            --light: #ffffff;
+            --dark: #1f2937;
+            --text: #374151;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .card {
+            background: var(--light);
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 3rem;
+            color: var(--dark);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .nav-item {
+            position: relative;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+            color: var(--text);
+        }
+
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-item:hover::after {
+            width: 100%;
+        }
+
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .spinner {
+            border: 4px solid rgba(37, 99, 235, 0.1);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .skill-bar {
+            width: 0;
+            transition: width 2s ease-in-out;
+        }
+
+        .skill-bar.animated {
+            width: var(--skill-level);
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div id="loading-screen">
+        <div class="text-center">
+            <div class="spinner mb-4"></div>
+            <p class="text-lg text-gray-600">Loading Portfolio...</p>
+        </div>
+    </div>
+
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-sm z-50 py-4 shadow-sm">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="text-2xl font-bold gradient-text">Tejas J Aradhya</div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-item">Home</a>
+                <a href="#about" class="nav-item">About</a>
+                <a href="#projects" class="nav-item">Projects</a>
+                <a href="#skills" class="nav-item">Skills</a>
+                <a href="#contact" class="nav-item">Contact</a>
+            </div>
+            <button class="md:hidden text-gray-700">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="min-h-screen flex items-center justify-center pt-20 pb-16 px-6 bg-gradient-to-br from-blue-50 to-indigo-50">
+            <div class="container mx-auto text-center">
+                <div class="mb-8">
+                    <div class="w-32 h-32 mx-auto bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-4xl font-bold text-white shadow-2xl">
+                        TJ
+                    </div>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-black text-gray-900 mb-6">
+                    Tejas J <span class="gradient-text">Aradhya</span>
+                </h1>
+                
+                <div class="text-2xl md:text-4xl font-light mb-8 mx-auto max-w-4xl text-gray-700">
+                    Full Stack Developer & AI Engineer
+                </div>
+                
+                <p class="text-xl text-gray-600 mb-12 max-w-2xl mx-auto leading-relaxed">
+                    Building intelligent systems that scale. Specializing in AI/ML pipelines, cloud architecture, 
+                    and creating software solutions that solve real-world problems.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#projects" class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg">
+                        View My Work
+                    </a>
+                    <a href="#contact" class="border-2 border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105">
+                        Get In Touch
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-20 px-6 bg-white">
+            <div class="container mx-auto">
+                <h2 class="section-title text-4xl font-bold text-gray-900">About Me</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="card p-8 rounded-2xl">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-4">Hello! I'm Tejas</h3>
+                            <p class="text-gray-600 mb-6 leading-relaxed">
+                                Computer Science Engineering student specializing in Artificial Intelligence 
+                                and Machine Learning at Sai Vidya Institute of Technology, Bengaluru.
+                            </p>
+                            <p class="text-gray-600 mb-6 leading-relaxed">
+                                Passionate about building scalable software systems and AI-driven solutions. 
+                                With expertise in full-stack development, cloud infrastructure, and machine learning 
+                                pipelines.
+                            </p>
+                            <div class="flex flex-wrap gap-4">
+                                <div class="flex items-center">
+                                    <i data-lucide="map-pin" class="w-5 h-5 text-blue-500 mr-2"></i>
+                                    <span class="text-gray-600">Bengaluru, India</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i data-lucide="graduation-cap" class="w-5 h-5 text-blue-500 mr-2"></i>
+                                    <span class="text-gray-600">B.E. Computer Science (AI/ML)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="card p-6 rounded-xl text-center">
+                            <div class="text-3xl font-bold text-blue-500 mb-2">
+                                <i data-lucide="code" class="w-8 h-8 mx-auto"></i>
+                            </div>
+                            <div class="text-gray-700 font-medium">Full Stack Development</div>
+                        </div>
+                        <div class="card p-6 rounded-xl text-center">
+                            <div class="text-3xl font-bold text-purple-500 mb-2">
+                                <i data-lucide="brain" class="w-8 h-8 mx-auto"></i>
+                            </div>
+                            <div class="text-gray-700 font-medium">AI & ML Systems</div>
+                        </div>
+                        <div class="card p-6 rounded-xl text-center">
+                            <div class="text-3xl font-bold text-green-500 mb-2">
+                                <i data-lucide="cloud" class="w-8 h-8 mx-auto"></i>
+                            </div>
+                            <div class="text-gray-700 font-medium">Cloud Architecture</div>
+                        </div>
+                        <div class="card p-6 rounded-xl text-center">
+                            <div class="text-3xl font-bold text-orange-500 mb-2">
+                                <i data-lucide="database" class="w-8 h-8 mx-auto"></i>
+                            </div>
+                            <div class="text-gray-700 font-medium">Data Engineering</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-20 px-6 bg-white">
+            <div class="container mx-auto">
+                <h2 class="section-title text-4xl font-bold text-gray-900">Featured Projects</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="card p-8 rounded-2xl group">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-2xl font-bold text-gray-900">AI-Powered Email Client</h3>
+                            <i data-lucide="external-link" class="w-5 h-5 text-blue-500 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <p class="text-gray-600 mb-6">Productivity automation platform with AI summarization and smart replies</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">React</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">Node.js</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">Generative AI</span>
+                        </div>
+                        <ul class="text-gray-600 space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i data-lucide="check" class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0"></i>
+                                Built AI-enhanced email system to summarize long threads and generate smart replies
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check" class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0"></i>
+                                Integrated LLM summarization pipelines, improving efficiency by 40%
+                            </li>
+                        </ul>
+                        <a href="https://github.com/TejasAradhya7/AI-powered-email-client" target="_blank" class="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
+                            View Project <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                        </a>
+                    </div>
+
+                    <div class="card p-8 rounded-2xl group">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-2xl font-bold text-gray-900">ChatPDF - RAG Summarizer</h3>
+                            <i data-lucide="external-link" class="w-5 h-5 text-blue-500 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <p class="text-gray-600 mb-6">Document Q&A system using Retrieval-Augmented Generation</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">RAG</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">Vector DBs</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">NLP</span>
+                        </div>
+                        <ul class="text-gray-600 space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i data-lucide="check" class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0"></i>
+                                Designed RAG pipeline with text chunking + vector retrieval for accurate responses
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check" class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0"></i>
+                                Improved retrieval quality by 25% over keyword search
+                            </li>
+                        </ul>
+                        <a href="https://github.com/TejasAradhya7/chatpdf" target="_blank" class="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
+                            View Project <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                        </a>
+                    </div>
+
+                    <div class="card p-8 rounded-2xl group">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-2xl font-bold text-gray-900">Quizifymi Platform</h3>
+                            <i data-lucide="external-link" class="w-5 h-5 text-blue-500 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <p class="text-gray-600 mb-6">Dynamic quiz generation platform with scalable cloud architecture</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">AWS</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">Serverless</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">CI/CD</span>
+                        </div>
+                        <ul class="text-gray-600 space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i data-lucide="check" class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0"></i>
+                                Created scalable quiz platform for hundreds of concurrent users
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check" class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0"></i>
+                                Ensured 99.9% uptime with monitoring and resilient deployments
+                            </li>
+                        </ul>
+                        <a href="https://github.com/TejasAradhya7/Quizifymi" target="_blank" class="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
+                            View Project <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                        </a>
+                    </div>
+
+                    <div class="card p-8 rounded-2xl group">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-2xl font-bold text-gray-900">Aideation - Collaborative Tool</h3>
+                            <i data-lucide="external-link" class="w-5 h-5 text-blue-500 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <p class="text-gray-600 mb-6">Real-time collaborative project planning with live synchronization</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">React</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">TypeScript</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">Firebase</span>
+                        </div>
+                        <ul class="text-gray-600 space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i data-lucide="check" class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0"></i>
+                                Engineered collaborative project planning tool with multi-user live sync
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check" class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0"></i>
+                                Achieved sub-second updates for 5+ collaborators
+                            </li>
+                        </ul>
+                        <a href="https://github.com/TejasAradhya7/aideation" target="_blank" class="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
+                            View Project <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="py-20 px-6 bg-gray-50">
+            <div class="container mx-auto">
+                <h2 class="section-title text-4xl font-bold text-gray-900">Technical Skills</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card p-6 rounded-xl">
+                        <div class="flex items-center mb-4">
+                            <i data-lucide="brain" class="w-6 h-6 text-purple-500 mr-3"></i>
+                            <h3 class="text-xl font-semibold text-gray-900">AI & ML</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm border border-purple-200">LLMs</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm border border-purple-200">RAG Systems</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm border border-purple-200">NLP</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm border border-purple-200">Prompt Engineering</span>
+                        </div>
+                    </div>
+
+                    <div class="card p-6 rounded-xl">
+                        <div class="flex items-center mb-4">
+                            <i data-lucide="cloud" class="w-6 h-6 text-green-500 mr-3"></i>
+                            <h3 class="text-xl font-semibold text-gray-900">Cloud & DevOps</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm border border-green-200">AWS</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm border border-green-200">Docker</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm border border-green-200">CI/CD</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm border border-green-200">Firebase</span>
+                        </div>
+                    </div>
+
+                    <div class="card p-6 rounded-xl">
+                        <div class="flex items-center mb-4">
+                            <i data-lucide="layout" class="w-6 h-6 text-orange-500 mr-3"></i>
+                            <h3 class="text-xl font-semibold text-gray-900">Frameworks</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm border border-orange-200">React</span>
+                            <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm border border-orange-200">Node.js</span>
+                            <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm border border-orange-200">Express</span>
+                            <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm border border-orange-200">TailwindCSS</span>
+                        </div>
+                    </div>
+
+                    <div class="card p-6 rounded-xl">
+                        <div class="flex items-center mb-4">
+                            <i data-lucide="database" class="w-6 h-6 text-red-500 mr-3"></i>
+                            <h3 class="text-xl font-semibold text-gray-900">Databases</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm border border-red-200">MySQL</span>
+                            <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm border border-red-200">MongoDB</span>
+                            <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm border border-red-200">Redis</span>
+                            <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm border border-red-200">Firestore</span>
+                        </div>
+                    </div>
+
+                    <div class="card p-6 rounded-xl">
+                        <div class="flex items-center mb-4">
+                            <i data-lucide="settings" class="w-6 h-6 text-gray-500 mr-3"></i>
+                            <h3 class="text-xl font-semibold text-gray-900">Tools</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm border border-gray-200">Git</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm border border-gray-200">GitHub</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm border border-gray-200">VS Code</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm border border-gray-200">Postman</span>
+                        </div>
+                    </div>
+
+                    <div class="card p-6 rounded-xl">
+                        <div class="flex items-center mb-4">
+                            <i data-lucide="code" class="w-6 h-6 text-blue-500 mr-3"></i>
+                            <h3 class="text-xl font-semibold text-gray-900">Languages</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-gray-700">Python</span>
+                                    <span class="text-blue-600 font-medium">Advanced</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="skill-bar bg-blue-500 h-2 rounded-full" style="--skill-level: 90%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-gray-700">Java</span>
+                                    <span class="text-blue-600 font-medium">Advanced</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="skill-bar bg-blue-500 h-2 rounded-full" style="--skill-level: 85%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-gray-700">JavaScript/TypeScript</span>
+                                    <span class="text-blue-600 font-medium">Advanced</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="skill-bar bg-blue-500 h-2 rounded-full" style="--skill-level: 88%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-6 bg-gray-50">
+            <div class="container mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div>
+                        <h2 class="section-title text-4xl font-bold text-gray-900 mb-8">Education</h2>
+                        <div class="card p-8 rounded-2xl">
+                            <div class="flex items-start mb-6">
+                                <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                                    <i data-lucide="graduation-cap" class="w-6 h-6 text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900">B.E. Computer Science Engineering</h3>
+                                    <p class="text-blue-600 font-medium">Artificial Intelligence & Machine Learning</p>
+                                    <p class="text-gray-600 mt-2">Sai Vidya Institute of Technology, Bengaluru</p>
+                                    <p class="text-sm text-gray-500">2023 – 2027</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h2 class="section-title text-4xl font-bold text-gray-900 mb-8">Certifications</h2>
+                        <div class="space-y-4">
+                            <div class="card p-6 rounded-xl flex items-center">
+                                <div class="bg-green-100 p-2 rounded-lg mr-4">
+                                    <i data-lucide="award" class="w-5 h-5 text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">AWS Cloud Solutions Architect</h4>
+                                    <p class="text-gray-600 text-sm">Professional Certificate</p>
+                                </div>
+                            </div>
+                            <div class="card p-6 rounded-xl flex items-center">
+                                <div class="bg-purple-100 p-2 rounded-lg mr-4">
+                                    <i data-lucide="award" class="w-5 h-5 text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Generative AI with LLMs</h4>
+                                    <p class="text-gray-600 text-sm">Specialization</p>
+                                </div>
+                            </div>
+                            <div class="card p-6 rounded-xl flex items-center">
+                                <div class="bg-blue-100 p-2 rounded-lg mr-4">
+                                    <i data-lucide="award" class="w-5 h-5 text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">IBM DevOps & Software Engineering</h4>
+                                    <p class="text-gray-600 text-sm">Professional Certificate</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-20 px-6 bg-white">
+            <div class="container mx-auto text-center">
+                <h2 class="section-title text-4xl font-bold text-gray-900 mb-4">Let's Work Together</h2>
+                <p class="text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
+                    I'm always open to discussing new opportunities, interesting projects, 
+                    or just having a chat about technology and innovation.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-6 mb-12">
+                    <a href="mailto:tejasaradhya7@gmail.com" class="flex items-center justify-center bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 hover:text-blue-800 py-3 px-6 rounded-full transition-all duration-300">
+                        <i data-lucide="mail" class="w-5 h-5 mr-2"></i>
+                        tejasaradhya7@gmail.com
+                    </a>
+                    <a href="tel:+918217570983" class="flex items-center justify-center bg-green-50 hover:bg-green-100 border border-green-200 text-green-700 hover:text-green-800 py-3 px-6 rounded-full transition-all duration-300">
+                        <i data-lucide="phone" class="w-5 h-5 mr-2"></i>
+                        +91 82175 70983
+                    </a>
+                </div>
+
+                <div class="flex justify-center space-x-6">
+                    <a href="https://github.com/TejasAradhya7" target="_blank" class="p-3 bg-gray-100 hover:bg-gray-200 rounded-full transition-all duration-300 transform hover:scale-110 text-gray-700">
+                        <i data-lucide="github" class="w-6 h-6"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/tejas-j-aradhya-49649b368/" target="_blank" class="p-3 bg-gray-100 hover:bg-gray-200 rounded-full transition-all duration-300 transform hover:scale-110 text-gray-700">
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-8 border-t border-gray-200 text-center bg-white">
+        <div class="container mx-auto px-6">
+            <p class="text-gray-600">© 2024 Tejas J Aradhya. Crafted with passion and precision.</p>
+        </div>
+    </footer>
+
+    <button id="scrollToTopBtn" class="fixed bottom-6 right-6 p-3 bg-blue-600 hover:bg-blue-500 text-white rounded-full shadow-lg transition-all duration-300 opacity-0 transform translate-y-10">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <script>
+        lucide.createIcons();
+
+        window.addEventListener('load', () => {
+            const loadingScreen = document.getElementById('loading-screen');
+            setTimeout(() => {
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                    document.querySelectorAll('.skill-bar').forEach(bar => {
+                        bar.classList.add('animated');
+                    });
+                }, 500);
+            }, 1000);
+        });
+
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollToTopBtn.style.opacity = '1';
+                scrollToTopBtn.style.transform = 'translateY(0)';
+            } else {
+                scrollToTopBtn.style.opacity = '0';
+                scrollToTopBtn.style.transform = 'translateY(10px)';
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
